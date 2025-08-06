@@ -1,0 +1,23 @@
+image: $NEXUS_REGISTRY/devops:latest
+
+stages:
+  - deploy
+
+default:
+  tags:
+    - RND-INFRA
+
+deploy:
+  stage: deploy
+  only:
+    - /^version.*$/
+  services:
+    - docker:dind
+  before_script:
+    - echo "$SSH_PRIVATE_KEY" > ssh_key
+    - chmod 400 ssh_key
+    - eval $(ssh-agent -s)
+    - ssh-add ssh_key
+    - rm ssh_key
+  script:
+    - ansible-playbook -i hosts blackbox.yml -u root 

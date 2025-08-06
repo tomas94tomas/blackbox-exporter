@@ -1,0 +1,67 @@
+modules:
+  http_2xx_example:
+    prober: http
+    timeout: 25s
+    http:
+      valid_http_versions: [ "HTTP/1.1", "HTTP/2.0" ]
+      valid_status_codes: [ 200 ]  # Defaults to 2xx
+      method: GET
+  
+  icmp_ipv4:
+   prober: icmp
+   icmp:
+     preferred_ip_protocol: ip4
+  
+  http_2xx_ipv6:
+    prober: http
+    timeout: 15s
+    http:
+      preferred_ip_protocol: "ipv4"
+      valid_http_versions: [ "HTTP/1.1", "HTTP/2.0" ]
+      valid_status_codes: [ 200 ]  # Defaults to 2xx
+      method: GET
+
+  http_3xx_example:
+    prober: http
+    timeout: 15s
+    http:
+      valid_http_versions: [ "HTTP/1.1", "HTTP/2.0" ]
+      valid_status_codes: [ 304 ]  # Defaults to 2xx
+      method: GET
+  icmp_example:
+    prober: icmp
+    timeout: 10s
+    icmp:
+      preferred_ip_protocol: "ip4"
+      source_ip_address: "127.0.0.1"
+
+  http_2xx_with_auth:
+    prober: http
+    timeout: 10s
+    http:
+      method: GET
+      headers:
+        Authorization: "amlyYUBmbHRlY2huaWNzLmNvbTplV1RRZ1p5dTUySTZlZjU3cWFGTTY1M0U="
+      valid_http_versions: [ "HTTP/1.1", "HTTP/2" ]
+
+  http_post_2xx_ucs:
+    prober: http
+    timeout: 15s
+    http:
+      valid_http_versions: [ "HTTP/1.1", "HTTP/2.0" ]
+      valid_status_codes: [ 200 ]  # Defaults to 2xx
+      method: POST
+      headers:
+        Content-Type: application/json
+      body: '{"CardNumber": 1083903246582}'
+
+  http_2xx_certs:
+    prober: http
+    timeout: 25s
+    http:
+      preferred_ip_protocol: "ipv4"
+      valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
+      valid_status_codes: [200]  # Defaults to 2xx
+      method: GET
+      tls_config:
+        insecure_skip_verify: true

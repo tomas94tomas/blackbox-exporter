@@ -1,0 +1,4 @@
+---
+# defaults file for Gitlab Runner
+blackbox_config_volume: "blackbox_config_new"
+    
