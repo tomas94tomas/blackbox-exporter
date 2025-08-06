@@ -1,4 +1,0 @@
---- 
-    - hosts: flt-prometheus
-      roles:
-        - blackbox
